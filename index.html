@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="F.L.E.X">
+  <title>F.L.E.X | Finger-Link Electronic Execution</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/flex-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="lab-background" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="reactorGlow">
+        <stop stop-color="#ecfbff" stop-opacity=".92"/>
+        <stop offset=".16" stop-color="#b9e8f0" stop-opacity=".62"/>
+        <stop offset=".42" stop-color="#79b8ca" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#79b8ca" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="coolGlow">
+        <stop stop-color="#b5c3c9" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#b5c3c9" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="7" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="steelMetal" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#8f999d"/>
+        <stop offset=".2" stop-color="#41494d"/>
+        <stop offset=".48" stop-color="#202529"/>
+        <stop offset=".72" stop-color="#616a6e"/>
+        <stop offset="1" stop-color="#262b2f"/>
+      </linearGradient>
+      <radialGradient id="palmGlow">
+        <stop stop-color="#f6fdff" stop-opacity=".98"/>
+        <stop offset=".12" stop-color="#c9f4ff" stop-opacity=".82"/>
+        <stop offset=".34" stop-color="#82d8ef" stop-opacity=".54"/>
+        <stop offset="1" stop-color="#66b9d1" stop-opacity="0"/>
+      </radialGradient>
+      <rect id="gearTooth" x="-6" y="-54" width="12" height="17" rx="1.5"/>
+      <g id="clockGear">
+        <circle class="gear-body" r="43"/>
+        <g class="gear-teeth">
+          <use href="#gearTooth"/>
+          <use href="#gearTooth" transform="rotate(30)"/>
+          <use href="#gearTooth" transform="rotate(60)"/>
+          <use href="#gearTooth" transform="rotate(90)"/>
+          <use href="#gearTooth" transform="rotate(120)"/>
+          <use href="#gearTooth" transform="rotate(150)"/>
+          <use href="#gearTooth" transform="rotate(180)"/>
+          <use href="#gearTooth" transform="rotate(210)"/>
+          <use href="#gearTooth" transform="rotate(240)"/>
+          <use href="#gearTooth" transform="rotate(270)"/>
+          <use href="#gearTooth" transform="rotate(300)"/>
+          <use href="#gearTooth" transform="rotate(330)"/>
+        </g>
+        <circle class="gear-ring" r="34"/>
+        <path class="gear-spokes" d="M0-29v-14m0 86V29m-29-29h-14m86 0H29m-20.5-20.5-10-10m61 61-10-10m0-41-10 10m-41 41 10-10"/>
+        <circle class="gear-hub" r="12"/>
+        <circle class="gear-hole" r="5"/>
+      </g>
+    </defs>
+    <circle class="lab-halo halo-red" cx="800" cy="600" r="390" fill="url(#reactorGlow)"/>
+    <circle class="lab-halo halo-cyan" cx="800" cy="600" r="560" fill="url(#coolGlow)"/>
+    <circle class="palm-aura" cx="800" cy="600" r="520" fill="url(#palmGlow)"/>
+    <g class="reactor" id="reactorDesign" transform="translate(800 600)">
+      <circle class="reactor-ring reactor-ring-a" r="225" pathLength="100" />
+      <circle class="reactor-ring reactor-ring-b" r="188" pathLength="100" />
+      <circle class="reactor-ring reactor-ring-c" r="151" pathLength="100" />
+      <circle class="reactor-core" r="126"/>
+      <circle class="reactor-core-inner" r="86"/>
+      <circle class="reactor-crosshair" r="245"/>
+      <g class="reactor-ticks">
+        <path d="M0-232v13M116-201l-7 12M201-116l-12 7M232 0h-13M201 116l-12-7M116 201l-7-12M0 232v-13M-116 201l7-12M-201 116l12-7M-232 0h13M-201-116l12 7M-116-201l7 12"/>
+      </g>
+    </g>
+    <g class="clockwork-field">
+      <g transform="translate(155 240) scale(1.52)"><g class="gear-spin"><use href="#clockGear"/></g></g>
+      <g transform="translate(450 170) scale(.86)"><g class="gear-spin reverse"><use href="#clockGear"/></g></g>
+      <g transform="translate(1280 265) scale(1.24)"><g class="gear-spin"><use href="#clockGear"/></g></g>
+      <g transform="translate(1510 660) scale(1.06)"><g class="gear-spin reverse"><use href="#clockGear"/></g></g>
+      <g transform="translate(240 930) scale(1.12)"><g class="gear-spin reverse"><use href="#clockGear"/></g></g>
+      <g transform="translate(1190 1020) scale(1.46)"><g class="gear-spin"><use href="#clockGear"/></g></g>
+      <g transform="translate(790 1060) scale(.78)"><g class="gear-spin reverse"><use href="#clockGear"/></g></g>
+    </g>
+  </svg>
+  <svg class="neural-backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="neuralGlow">
+        <stop stop-color="#b99bff" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#9271ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="neuralTealGlow">
+        <stop stop-color="#63f4dc" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#31b9cb" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="neuralBlueGlow">
+        <stop stop-color="#7eb8ff" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#5378e8" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g class="neural-links">
+      <path d="M-40 190 120 130 260 205 390 120 540 190 690 105 830 185 980 110 1140 195 1300 120 1490 185"/>
+      <path d="M-30 460 130 390 260 480 420 370 560 460 720 355 870 450 1030 370 1190 470 1350 380 1480 445"/>
+      <path d="M35 770 170 690 320 790 475 675 620 770 770 665 925 780 1080 675 1230 770 1390 680"/>
+      <path d="M120 130 130 390 170 690M260 205 260 480 320 790M390 120 420 370 475 675M540 190 560 460 620 770M690 105 720 355 770 665M830 185 870 450 925 780M980 110 1030 370 1080 675M1140 195 1190 470 1230 770M1300 120 1350 380 1390 680"/>
+      <path d="m-20 305 150 85 130-185 160 165 140-180 160 165 150-170 160 185 160-175 170 100"/>
+      <path d="m80 585 180-105 160 150 140-170 160 155 150-165 160 175 160-150 160 105"/>
+    </g>
+    <g class="neural-crosslinks">
+      <path d="m40 265 190 30 160-175 170 130 160-145 170 185 190-125 190 65"/>
+      <path d="m-20 545 170-90 130 145 185-200 150 185 170-205 165 195 180-190 170 90"/>
+      <path d="m80 845 170-115 180 85 155-150 190 125 165-130 190 100 180-115"/>
+      <path d="m120 130 140 75 130 165 170-180 160 165 150-170 220 285"/>
+      <path d="m130 390 130 90 160-110 140 90 160-105 150 95 160-90 170 20"/>
+      <path d="m170 690 150-210 155 195 145 95 150-320 155 320 155-300 150 300"/>
+      <path d="m-10 110 220 160 180-150 170 205 180-220 200 190 180-165 220 180"/>
+      <path d="m65 625 200-145 155 150 140-170 160 155 150-165 160 175 170-140 190 145"/>
+      <path d="m350 280 210 180 160-105 190 125 150-200 210 190"/>
+      <path d="m180 840 140-360 160 195 140-320 150 320 155-200 180 310"/>
+    </g>
+    <g class="neural-flows">
+      <path d="M-40 190 120 130 260 205 390 120 540 190 690 105 830 185 980 110 1140 195 1300 120 1490 185"/>
+      <path d="M-30 460 130 390 260 480 420 370 560 460 720 355 870 450 1030 370 1190 470 1350 380 1480 445"/>
+      <path d="M35 770 170 690 320 790 475 675 620 770 770 665 925 780 1080 675 1230 770 1390 680"/>
+      <path d="M120 130 130 390 170 690M260 205 260 480 320 790M390 120 420 370 475 675M540 190 560 460 620 770M690 105 720 355 770 665M830 185 870 450 925 780M980 110 1030 370 1080 675M1140 195 1190 470 1230 770M1300 120 1350 380 1390 680"/>
+      <path d="m-20 305 150 85 130-185 160 165 140-180 160 165 150-170 160 185 160-175 170 100"/>
+      <path d="m80 585 180-105 160 150 140-170 160 155 150-165 160 175 160-150 160 105"/>
+      <path d="m40 265 190 30 160-175 170 130 160-145 170 185 190-125 190 65"/>
+      <path d="m-20 545 170-90 130 145 185-200 150 185 170-205 165 195 180-190 170 90"/>
+      <path d="m80 845 170-115 180 85 155-150 190 125 165-130 190 100 180-115"/>
+    </g>
+    <g class="neural-nodes">
+      <circle cx="120" cy="130" r="5"/><circle cx="260" cy="205" r="4"/><circle cx="390" cy="120" r="5"/>
+      <circle cx="540" cy="190" r="4"/><circle cx="690" cy="105" r="6"/><circle cx="830" cy="185" r="4"/>
+      <circle cx="980" cy="110" r="5"/><circle cx="1140" cy="195" r="4"/><circle cx="1300" cy="120" r="5"/>
+      <circle cx="130" cy="390" r="6"/><circle cx="260" cy="480" r="4"/><circle cx="420" cy="370" r="5"/>
+      <circle cx="560" cy="460" r="4"/><circle cx="720" cy="355" r="6"/><circle cx="870" cy="450" r="4"/>
+      <circle cx="1030" cy="370" r="5"/><circle cx="1190" cy="470" r="4"/><circle cx="1350" cy="380" r="6"/>
+      <circle cx="170" cy="690" r="5"/><circle cx="320" cy="790" r="4"/><circle cx="475" cy="675" r="5"/>
+      <circle cx="620" cy="770" r="4"/><circle cx="770" cy="665" r="6"/><circle cx="925" cy="780" r="4"/>
+      <circle cx="1080" cy="675" r="5"/><circle cx="1230" cy="770" r="4"/><circle cx="1390" cy="680" r="5"/>
+      <circle cx="230" cy="295" r="3"/><circle cx="370" cy="120" r="3"/><circle cx="570" cy="250" r="3"/>
+      <circle cx="730" cy="270" r="3"/><circle cx="900" cy="310" r="3"/><circle cx="1070" cy="290" r="3"/>
+      <circle cx="150" cy="455" r="3"/><circle cx="445" cy="400" r="3"/><circle cx="650" cy="555" r="3"/>
+      <circle cx="820" cy="560" r="3"/><circle cx="1000" cy="565" r="3"/><circle cx="1220" cy="610" r="3"/>
+      <circle cx="250" cy="730" r="3"/><circle cx="505" cy="715" r="3"/><circle cx="960" cy="720" r="3"/>
+    </g>
+    <g class="star-field">
+      <circle cx="56" cy="64" r="1.5"/><circle cx="184" cy="86" r="1"/><circle cx="318" cy="52" r="1.4"/>
+      <circle cx="464" cy="82" r="1"/><circle cx="610" cy="48" r="1.7"/><circle cx="760" cy="74" r="1"/>
+      <circle cx="914" cy="46" r="1.4"/><circle cx="1065" cy="78" r="1"/><circle cx="1220" cy="44" r="1.6"/>
+      <circle cx="1380" cy="72" r="1"/><circle cx="78" cy="235" r="1"/><circle cx="345" cy="345" r="1.5"/>
+      <circle cx="510" cy="305" r="1"/><circle cx="785" cy="215" r="1.5"/><circle cx="940" cy="295" r="1"/>
+      <circle cx="1160" cy="320" r="1.7"/><circle cx="1350" cy="250" r="1"/><circle cx="42" cy="580" r="1.6"/>
+      <circle cx="205" cy="565" r="1"/><circle cx="395" cy="545" r="1.5"/><circle cx="575" cy="600" r="1"/>
+      <circle cx="745" cy="520" r="1.4"/><circle cx="890" cy="610" r="1"/><circle cx="1115" cy="550" r="1.5"/>
+      <circle cx="1285" cy="585" r="1"/><circle cx="1450" cy="525" r="1.5"/><circle cx="100" cy="850" r="1"/>
+      <circle cx="420" cy="875" r="1.5"/><circle cx="690" cy="845" r="1"/><circle cx="1040" cy="860" r="1.6"/>
+      <circle cx="1285" cy="835" r="1"/>
+    </g>
+    <g class="neural-particles">
+      <circle cx="350" cy="280" r="30" fill="url(#neuralGlow)"/>
+      <circle cx="1060" cy="250" r="36" fill="url(#neuralGlow)"/>
+      <circle cx="710" cy="570" r="34" fill="url(#neuralGlow)"/>
+      <circle cx="170" cy="625" r="44" fill="url(#neuralTealGlow)"/>
+      <circle cx="1240" cy="650" r="48" fill="url(#neuralBlueGlow)"/>
+    </g>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="F.L.E.X. home">
+      <img src="icons/flex-mark.svg" alt="">
+      <span><strong>F.L.E.X.</strong><small>FINGER-LINK ELECTRONIC EXECUTION</small></span>
+    </a>
+    <div class="connection">
+      <span class="pill" id="pillBroker"><i></i>Broker · 服务器</span>
+      <span class="pill" id="pillDevice"><i></i>Hand · 机械手</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CONTROL CONSOLE <span lang="zh-Hans">控制中心</span></p>
+        <h1>FINGER-LINK<br><span>SYSTEM ONLINE</span></h1>
+        <p class="hero-translation" lang="zh-Hans">精准连接 · 即时执行</p>
+        <p class="muted" id="modeText">Connecting to MQTT…</p>
+        <div class="hero-readout" aria-label="Live telemetry">
+          <span><i></i> LINK</span>
+          <strong id="heroLink">SEARCHING</strong>
+          <span> AXIS</span>
+          <strong>06</strong>
+        </div>
+      </div>
+      <div class="hero-schematic" aria-hidden="true">
+        <img src="icons/flex-mascot.svg" alt="">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <button class="btn danger estop" id="btnStop" type="button" aria-label="Emergency stop all motors / 紧急停止所有电机">■<span>STOP ALL<small lang="zh-Hans">全部停止</small></span></button>
+    </section>
+
+    <aside class="system-strip" aria-label="F.L.E.X. system status">
+      <span><i></i>SYSTEM</span><strong id="stripMode">STANDBY</strong>
+      <span><i></i>LINK</span><strong id="stripLink">MQTT</strong>
+      <span><i></i>BUILD</span><strong>FLEX-01</strong>
+    </aside>
+
+    <aside class="buddy-note" aria-label="F.L.E.X. robot hand assistant">
+      <img class="buddy-emoji" src="icons/flex-mascot.svg" alt="">
+      <span><strong>Hey there, operator! F.L.E.X. is ready.</strong><small lang="zh-Hans">操作员你好！F.L.E.X. 已准备就绪。记得安全第一！</small><span class="sticker-tray" aria-hidden="true"><i>⚙</i><i>✦</i><i>♥</i></span></span>
+      <span class="buddy-wave" aria-hidden="true">👋</span>
+    </aside>
+
+    <section class="status-grid" aria-label="System status">
+      <article class="card status-card">
+        <span class="eyebrow">ACTIVE MODE <span lang="zh-Hans">当前模式</span></span><strong id="activeMode">Manual jog</strong><small id="networkStatus">Waiting for device</small>
+      </article>
+      <article class="card status-card">
+        <span class="eyebrow">CAMERA TRACKING <span lang="zh-Hans">摄像头追踪</span></span><strong id="trackingStatus">OFF</strong><small id="recognized">No gesture detected</small>
+      </article>
+    </section>
+
+    <section class="card camera-card">
+      <div class="section-head">
+        <div><p class="eyebrow">VISION INPUT <span lang="zh-Hans">视觉输入</span></p><h2>Hand tracking <span class="zh-inline" lang="zh-Hans">手势追踪</span></h2></div>
+        <div class="camera-actions">
+          <button class="btn secondary compact bilingual" id="btnMirror" type="button" aria-pressed="false">Mirror: OFF<br><small lang="zh-Hans">模仿：关闭</small></button>
+          <button class="btn secondary compact bilingual" id="btnCamera" type="button">Start camera<br><small lang="zh-Hans">开启摄像头</small></button>
+        </div>
+      </div>
+      <div class="camera-frame" id="cameraFrame">
+        <video id="cameraVideo" playsinline muted></video>
+        <div class="camera-placeholder" id="cameraPlaceholder"><span class="camera-icon">◉</span><strong>Camera is off · 摄像头已关闭</strong><small>Allow camera permission to recognize hand gestures<br lang="zh-Hans">允许摄像头权限以识别手势</small></div>
+        <div class="camera-badge" id="cameraBadge">TRACKING OFF</div>
+      </div>
+      <div class="vision-footer"><span id="gestureName">—</span><span id="gestureConfidence">Confidence —</span></div>
+      <p class="notice">Camera gestures detect poses on-device for Rock · Paper · Scissors and optional live mirroring. Because servos use open-loop travel estimation without position sensors, watch motor travel and keep Stop All ready.<br><span lang="zh-Hans">摄像头在本地识别手势，可用于石头·剪刀·布或可选自动模仿。由于舵机采用无位置传感器的开环行程估算，请注意行程并随时准备“全部停止”。</span></p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div><p class="eyebrow">ACTUATOR CONTROL <span lang="zh-Hans">执行器控制</span></p><h2>Manual jog <span class="zh-inline" lang="zh-Hans">手动点动</span></h2></div>
+        <span class="tag">HOLD TO MOVE<br><span lang="zh-Hans">按住以移动</span></span>
+      </div>
+      <p class="muted small">Motors respond to speed and direction, not a target angle. Release a button to stop that motor.<br><span lang="zh-Hans">电机按速度和方向转动，不支持指定角度。松开按钮即可停止对应电机。</span></p>
+      <div id="motorControls" class="motor-list"></div>
+      <label class="speed-control"><span>Jog speed <span class="zh-inline" lang="zh-Hans">点动速度</span></span><output id="speedVal">160 μs</output>
+        <input type="range" id="speed" min="20" max="400" step="10" value="160" aria-label="Jog speed">
+      </label>
+      <div class="motor-status" id="motorStatus">No live motor data</div>
+      <button class="btn secondary wide bilingual" id="btnZeroTravel" type="button">Zero open pose<br><small lang="zh-Hans">归零张开基准 (Z)</small></button>
+      <button class="btn primary wide bilingual" id="btnResetUniform" type="button">Reset uniform start<br><small lang="zh-Hans">统一归零起点</small></button>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div><p class="eyebrow">HAND CALCULATOR <span lang="zh-Hans">手势计算器</span></p><h2>Solve &amp; flash digits <span class="zh-inline" lang="zh-Hans">计算并比出数字</span></h2></div>
+        <span class="tag">0–9 CHINESE SIGNS<br><span lang="zh-Hans">0–9 单手数字手势</span></span>
+      </div>
+      <p class="muted small">Enter an equation using the keypad or keyboard, then press <strong>= Solve &amp; flash</strong> to compute the answer and flash each digit (0–9) on the hand.<br><span lang="zh-Hans">输入算式并点击“= 计算并演示”，机械手将按十进制逐位比出 0–9 中文单手数字手势。</span></p>
+
+      <label class="field" style="margin-bottom:0.6rem;">Equation · 算式
+        <input id="calcInput" type="text" value="65 + 14" placeholder="e.g. (12 * 6) + 7" autocomplete="off" spellcheck="false">
+      </label>
+
+      <div class="calc-pad" id="calcPad">
+        <button class="btn secondary compact" type="button" data-calc="clear">C</button>
+        <button class="btn secondary compact" type="button" data-calc="(">(</button>
+        <button class="btn secondary compact" type="button" data-calc=")">)</button>
+        <button class="btn secondary compact" type="button" data-calc="/">÷</button>
+
+        <button class="btn secondary compact" type="button" data-calc="7">7</button>
+        <button class="btn secondary compact" type="button" data-calc="8">8</button>
+        <button class="btn secondary compact" type="button" data-calc="9">9</button>
+        <button class="btn secondary compact" type="button" data-calc="*">×</button>
+
+        <button class="btn secondary compact" type="button" data-calc="4">4</button>
+        <button class="btn secondary compact" type="button" data-calc="5">5</button>
+        <button class="btn secondary compact" type="button" data-calc="6">6</button>
+        <button class="btn secondary compact" type="button" data-calc="-">−</button>
+
+        <button class="btn secondary compact" type="button" data-calc="1">1</button>
+        <button class="btn secondary compact" type="button" data-calc="2">2</button>
+        <button class="btn secondary compact" type="button" data-calc="3">3</button>
+        <button class="btn secondary compact" type="button" data-calc="+">+</button>
+
+        <button class="btn secondary compact" type="button" data-calc="0">0</button>
+        <button class="btn secondary compact" type="button" data-calc="back">⌫</button>
+        <button class="btn primary compact" id="btnSolveCalc" type="button" style="grid-column:span 2;">= Solve &amp; flash</button>
+      </div>
+
+      <button class="btn secondary wide bilingual" id="btnStopCalc" type="button" disabled>Stop calculator<br><small lang="zh-Hans">停止计算演示</small></button>
+
+      <div class="scoreboard" style="margin-top:0.75rem;">
+        <div><small>ANSWER · 结果</small><strong id="calcAnswer">79</strong></div>
+        <div><small>DIGITS · 逐位</small><strong id="calcDigits">7 → 9</strong></div>
+        <div><small>STEP · 当前位</small><strong id="calcStep">Idle · 待机</strong></div>
+      </div>
+      <p class="muted small" id="calcMeta" style="margin-top:0.5rem;">2 digits · ~5.2s</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div><p class="eyebrow">BINARY TRANSLATOR <span lang="zh-Hans">二进制翻译</span></p><h2>Decimal to binary <span class="zh-inline" lang="zh-Hans">十进制转二进制</span></h2></div>
+        <span class="tag">ANY INTEGER ≥ 0<br><span lang="zh-Hans">1=指向 · 0=握拳</span></span>
+      </div>
+      <p class="muted small">Enter any whole number (0 or above). The hand spells each bit with Pointing (1) and Closed fist (0) without full open-palm resets between bits.<br><span lang="zh-Hans">输入任意非负整数，机械手将依次用“指向 (1)”和“握拳 (0)”打出二进制位，位与位之间不再频繁张开归位。</span></p>
+      <div class="settings-actions">
+        <label class="field" style="flex:1;margin:0;">Decimal (≥ 0) · 十进制数
+          <input id="binaryInput" type="number" min="0" step="1" value="10" inputmode="numeric">
+        </label>
+        <button class="btn primary bilingual" id="btnSendBinary" type="button">Translate &amp; play<br><small lang="zh-Hans">转换并演示</small></button>
+        <button class="btn secondary bilingual" id="btnStopBinary" type="button" disabled>Stop sequence<br><small lang="zh-Hans">停止序列</small></button>
+      </div>
+      <div class="scoreboard" style="margin-top:0.75rem;">
+        <div><small>BINARY · 二进制</small><strong id="binaryOutput">1010</strong></div>
+        <div><small>STEP · 当前位</small><strong id="binaryStep">Idle · 待机</strong></div>
+      </div>
+      <p class="muted small" id="binaryMeta" style="margin-top:0.5rem;">4 bits · ~10.4s</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div><p class="eyebrow">QUICK PLAY <span lang="zh-Hans">快速游戏</span></p><h2>Rock · Paper · Scissors <span class="zh-inline" lang="zh-Hans">石头·剪刀·布</span></h2></div>
+        <button class="btn secondary compact bilingual" id="btnResetGame" type="button">Reset<br><small lang="zh-Hans">重置</small></button>
+      </div>
+      <div class="scoreboard">
+        <div><small>YOU · 你</small><strong id="scoreYou">0</strong></div>
+        <div><small>RESULT · 结果</small><strong id="gameResult">Ready? 准备好了吗？</strong></div>
+        <div><small>ROBO · 机器人</small><strong id="scoreRobot">0</strong></div>
+      </div>
+      <p class="game-message" id="gameMessage">Choose a move or use a recognized camera gesture. · 选择手势，或使用摄像头识别的手势。</p>
+      <div class="game-actions">
+        <button class="move-btn" data-move="rock" type="button"><span>✊</span>Rock <small lang="zh-Hans">石头</small></button>
+        <button class="move-btn" data-move="paper" type="button"><span>✋</span>Paper <small lang="zh-Hans">布</small></button>
+        <button class="move-btn" data-move="scissors" type="button"><span>✌️</span>Scissors <small lang="zh-Hans">剪刀</small></button>
+      </div>
+      <button class="btn secondary wide bilingual" id="btnPlayCamera" type="button" disabled>Play recognized gesture<br><small lang="zh-Hans">使用识别手势开始</small></button>
+      <p class="notice">When the ESP32 is online, rounds publish G,paper at start and G,&lt;move&gt; at reveal using open-loop travel estimation; if offline, the game still runs phone-only.<br><span lang="zh-Hans">当 ESP32 在线时，回合开始发布 G,paper、揭晓时发布 G,&lt;动作&gt;（开环行程估算）；若离线，仍可在手机端单独游玩。</span></p>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div><p class="eyebrow">FEATURE READINESS <span lang="zh-Hans">功能状态</span></p><h2>Actuation &amp; sensors <span class="zh-inline" lang="zh-Hans">驱动与传感器</span></h2></div><span class="tag warn">OPEN-LOOP PRESETS<br><span lang="zh-Hans">开环预设动作</span></span></div>
+      <div class="actuation-actions">
+        <button class="btn secondary bilingual" id="btnHighFive" type="button" title="Send G,highfive over MQTT · 通过 MQTT 发送 G,highfive">✋ High-five<br><small lang="zh-Hans">击掌</small></button>
+        <button class="btn secondary bilingual" id="btnWave" type="button" title="Send G,wave over MQTT · 通过 MQTT 发送 G,wave">👋 Wave<br><small lang="zh-Hans">挥手</small></button>
+        <button class="btn secondary bilingual" id="btnGrab" type="button" title="Send G,grab over MQTT · 通过 MQTT 发送 G,grab">✊ Grab<br><small lang="zh-Hans">抓取</small></button>
+        <button class="btn secondary bilingual" id="btnRelease" type="button" title="Send G,release over MQTT · 通过 MQTT 发送 G,release">🖐️ Release<br><small lang="zh-Hans">松开</small></button>
+        <button class="btn secondary bilingual" id="btnRockRoll" type="button" title="Send G,rockroll over MQTT · 通过 MQTT 发送 G,rockroll">🤘 Rock &amp; roll<br><small lang="zh-Hans">摇滚手势</small></button>
+        <button class="btn secondary bilingual" id="btnOk" type="button" title="Send G,ok over MQTT · 通过 MQTT 发送 G,ok">👌 OK<br><small lang="zh-Hans">OK 手势</small></button>
+        <button class="btn secondary bilingual" id="btnBird" type="button" title="Send G,bird over MQTT · 通过 MQTT 发送 G,bird">🖕 Middle finger<br><small lang="zh-Hans">中指手势</small></button>
+        <button class="btn secondary bilingual" id="btnThumbsUp" type="button" title="Send G,thumbsup over MQTT · 通过 MQTT 发送 G,thumbsup">👍 Thumbs up<br><small lang="zh-Hans">竖拇指</small></button>
+        <button class="btn secondary bilingual" id="btnPeace" type="button" title="Send G,peace over MQTT · 通过 MQTT 发送 G,peace">✌️ Peace sign<br><small lang="zh-Hans">V 字手势</small></button>
+        <button class="btn secondary bilingual" id="btnPoint" type="button" title="Send G,point over MQTT · 通过 MQTT 发送 G,point">☝️ Pointing<br><small lang="zh-Hans">指向</small></button>
+        <button class="btn secondary bilingual" id="btnEyy" type="button" title="Send G,eyy over MQTT · 通过 MQTT 发送 G,eyy">🤙 Eyy<br><small lang="zh-Hans">摇摆挥腕</small></button>
+        <button class="btn secondary bilingual" id="btnLSign" type="button" title="Send G,lsign over MQTT · 通过 MQTT 发送 G,lsign">👆 L sign<br><small lang="zh-Hans">L 手势挥腕</small></button>
+      </div>
+      <button class="btn primary wide bilingual" id="btnOpenPose" type="button" title="Send G,paper over MQTT to reset to open pose · 发送 G,paper 回到张开基准">🖐️ Reset open pose<br><small lang="zh-Hans">重置张开基准</small></button>
+      <p class="eyebrow library-label">GESTURE LIBRARY · OPEN-LOOP PRESETS <span lang="zh-Hans">手势库 · 开环预设</span></p>
+      <div class="preset-list" aria-label="Preset gesture list / 预设手势列表">
+        <span>Open palm · 张开手掌</span><span>Closed fist · 握拳</span><span>Rock &amp; roll · 摇滚手势</span><span>Thumbs up · 竖拇指</span>
+        <span>Peace sign · V 字手势</span><span>Pointing · 指向</span><span>Eyy · 摇摆挥腕</span><span>L sign · L 手势挥腕</span>
+        <span>Three fingers · 三指</span><span>OK · OK 手势</span><span>Wave · 挥手</span><span>Middle finger · 中指手势</span>
+        <span>Rock · 石头</span><span>Paper · 布</span><span>Scissors · 剪刀</span><span>High-five · 击掌</span><span>Release · 松开</span>
+      </div>
+      <div class="project-overview">
+        <p class="eyebrow">PROJECT OVERVIEW <span lang="zh-Hant">專案概覽</span></p>
+        <p>F.L.E.X. is a mobile-first IoT control console for an ESP32-powered robotic hand. It combines Wi-Fi and EMQX MQTT communication, live device status, servo actuation, camera gesture recognition, educational math and binary demonstrations, and Rock-Paper-Scissors gameplay in one interface.</p>
+        <p lang="zh-Hant">F.L.E.X. 是一個以手機優先設計的 IoT 控制介面，用於控制 ESP32 驅動的機械手。此介面整合 Wi-Fi 與 EMQX MQTT 通訊、即時裝置狀態、伺服馬達控制、鏡頭手勢辨識、數學與二進位教學演示，以及剪刀石頭布互動。</p>
+      </div>
+    </section>
+
+    <details class="card settings">
+      <summary>Connection settings · 连接设置</summary>
+      <label class="field">Device ID · 设备编号<input id="deviceId" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="field">MQTT WebSocket URL · MQTT WebSocket 地址<input id="brokerUrl" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <div class="settings-actions">
+        <button class="btn primary bilingual" id="btnConnect" type="button">Save &amp; reconnect<br><small lang="zh-Hans">保存并重新连接</small></button>
+        <button class="btn secondary bilingual" id="btnInstall" type="button" hidden>Install app<br><small lang="zh-Hans">安装应用</small></button>
+      </div>
+      <p class="muted small" id="topicHint"></p>
+    </details>
+  </main>
+  <nav class="mobile-dock" aria-label="Quick controls">
+    <button class="dock-button" type="button" data-scroll-target=".hero" aria-label="Go to console">
+      <span>⌂</span><small>Console</small>
+    </button>
+    <button class="dock-button dock-stop" type="button" data-stop-all aria-label="Stop all motors">
+      <span>■</span><small>STOP ALL</small>
+    </button>
+    <button class="dock-button" type="button" data-scroll-target="#cameraFrame" aria-label="Open camera">
+      <span>◉</span><small>Vision</small>
+    </button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="mqtt.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
